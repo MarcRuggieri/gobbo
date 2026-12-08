@@ -321,9 +321,8 @@ function strategia() {
     h("div", { class: "barra-azioni" }, h("button", { class: "bottone oro", onclick: () => vai(leggiTutto) }, "Vai alle domande →"))));
 }
 
-const legenda = () => h("p", { class: "legenda" },
-  h("span", { class: "segno rosso" }, "Rosso"), " resta così: è quello che serve all'algoritmo. ",
-  h("span", { class: "segno nero" }, "Nero"), " sono spunti: li dici con parole tue e puoi cambiarli.");
+const legenda = () => { const l = S.dati.podcast?.legenda || ["resta così: è quello che serve all'algoritmo.", "sono spunti: li dici con parole tue e puoi cambiarli."];
+  return h("p", { class: "legenda" }, h("span", { class: "segno rosso" }, "Rosso"), " " + l[0] + " ", h("span", { class: "segno nero" }, "Nero"), " " + l[1]); };
 
 function leggiTutto() {
   fermaCamera();
