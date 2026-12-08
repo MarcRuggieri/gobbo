@@ -286,7 +286,7 @@ const etichettaCap = (v, i) => (v.parti[i].tipo === "apertura" ? "Apertura" : `$
 const quanteDomande = (v) => v.parti.filter((c) => c.tipo !== "apertura").length;
 const contaParti = (v) => { const n = quanteDomande(v); return v.sezione === "podcast" ? `${n} domande` : v.parola === "Video" ? `${n} video` : `${n} ${n === 1 ? "parte" : "parti"}`; };
 const SEZIONI = [["podcast", "Il podcast", ""], ["riformula", "Da dire con parole tue", "I video della community e i video brevi dei corsi, nella versione da riformulare: prima frase in rosso, il resto spunti."]];
-const perSezione = (fn) => SEZIONI.map(([k, t, n]) => { const l = S.puntate.filter((v) => v.sezione === k); return l.length ? [h("h2", { class: "sezione" }, t), n ? h("p", { class: "nota" }, n) : null, h("div", { class: "schede" }, l.map(fn))] : null; });
+const perSezione = (fn) => (S.dati.podcast?.sezioni || SEZIONI).map(([k, t, n]) => { const l = S.puntate.filter((v) => v.sezione === k); return l.length ? [h("h2", { class: "sezione" }, t), n ? h("p", { class: "nota" }, n) : null, h("div", { class: "schede" }, l.map(fn))] : null; });
 
 function homePodcast(riprese) {
   const d = S.dati, pod = d.podcast;
@@ -297,7 +297,7 @@ function homePodcast(riprese) {
     h("div", { class: "due-strade" },
       h("button", { class: "strada", onclick: () => vai(leggiTutto) },
         h("span", { class: "icona", "aria-hidden": "true" }, "📖"), h("b", {}, "Leggi e prepara"),
-        h("span", {}, "Le domande del podcast, la prima frase in rosso e i tuoi spunti. Puoi correggere tutto e scaricarlo in Word.")),
+        h("span", {}, pod.leggi || "Le domande del podcast, la prima frase in rosso e i tuoi spunti. Puoi correggere tutto e scaricarlo in Word.")),
       h("button", { class: "strada scura", onclick: () => vai(registraMenu) },
         h("span", { class: "icona", "aria-hidden": "true" }, "🎙"), h("b", {}, "Registra da remoto"),
         h("span", {}, "Se un giorno non puoi essere a Roma: la domanda compare sullo schermo, rispondi guardando in camera e la ripresa resta sul tuo computer."))),
@@ -389,7 +389,7 @@ function leggiPuntata(v, modifica = false) {
   };
   pagina(h("main", { class: "carta lettura" },
     indietro("Tutti i testi"),
-    h("p", { class: "occhiello" }, v.sezione === "podcast" ? "Podcast" : "Da dire con parole tue"),
+    h("p", { class: "occhiello" }, ((S.dati.podcast?.sezioni || []).find((s) => s[0] === v.sezione) || [])[1] || (v.sezione === "podcast" ? "Podcast" : "Da dire con parole tue")),
     h("h1", {}, v.titolo),
     h("p", { class: "meta" }, [v.sottotitolo, contaParti(v), v.durata].filter(Boolean).join(" · ")),
     v.perche ? h("p", { class: "lead" }, v.perche) : null,
